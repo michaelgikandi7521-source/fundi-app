@@ -7,22 +7,22 @@ import {
   Bell, CreditCard, Info, HelpCircle,
   ChevronRight, LogOut, ArrowLeft,
   Wifi, Battery,
+  Droplets, Zap, Hammer, Paintbrush, Layers,
 } from "lucide-react";
-import { PlumberIcon, ElectricianIcon, CarpenterIcon, PainterIcon, MasonIcon } from "./category-icons";
 import { SignInFlow, SignInIntent } from "@/components/ui/sign-in-flow";
 import { Fundi } from "./types";
 
 // ── Mock data ─────────────────────────────────────────────────────────────────
 
 const MOCK_FUNDIS: Fundi[] = [
-  { id: "1", name: "James Kamau", category: "Plumber", rating: 4.9, experienceYears: 8, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/james/200/200", neighborhood: "Kilimani", repeatHires: 12, badges: ["shield-of-trust", "punctual-pro", "community-hero"], location: { lat: -1.2921, lng: 36.8219 }, bio: "Expert plumber with 8+ years in residential and commercial repairs.", workEthic: "Punctual, clean, always explains the problem first.", exp: 2450, rank: "Platinum", totalJobs: 156 },
-  { id: "2", name: "Sarah Wanjiku", category: "Electrician", rating: 4.8, experienceYears: 5, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/sarah/200/200", neighborhood: "Ngong", repeatHires: 8, badges: ["shield-of-trust", "punctual-pro"], location: { lat: -1.3021, lng: 36.8319 }, bio: "Certified electrician focused on home automation and safety audits.", workEthic: "Safety first. Detailed reports, quality materials.", exp: 850, rank: "Gold", totalJobs: 89 },
-  { id: "3", name: "David Maina", category: "Carpenter", rating: 4.7, experienceYears: 12, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/david/200/200", neighborhood: "Roysambu", repeatHires: 15, badges: ["shield-of-trust", "community-hero"], location: { lat: -1.2121, lng: 36.8919 }, bio: "Master carpenter specialising in custom furniture and kitchen fittings.", workEthic: "Attention to detail is my signature.", exp: 4200, rank: "Platinum", totalJobs: 210 },
-  { id: "4", name: "John Omondi", category: "Painter", rating: 4.9, experienceYears: 6, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/john/200/200", neighborhood: "Lavington", repeatHires: 20, badges: ["shield-of-trust"], location: { lat: -1.2721, lng: 36.7819 }, bio: "Professional painter delivering flawless results every time.", workEthic: "Cover furniture, leave the place spotless.", exp: 3000, rank: "Gold", totalJobs: 134 },
-  { id: "5", name: "Aisha Hassan", category: "Electrician", rating: 4.6, experienceYears: 4, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/aisha/200/200", neighborhood: "Westlands", repeatHires: 6, badges: ["punctual-pro"], location: { lat: -1.2621, lng: 36.8019 }, bio: "Skilled in diagnosing and repairing domestic electrical faults.", workEthic: "Very responsive and precise.", exp: 600, rank: "Silver", totalJobs: 45 },
-  { id: "6", name: "Peter Njuguna", category: "Mason", rating: 4.8, experienceYears: 10, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/peter/200/200", neighborhood: "Langata", repeatHires: 18, badges: ["shield-of-trust", "community-hero"], location: { lat: -1.3321, lng: 36.7819 }, bio: "Extensive experience in bricklaying, concreting, and wall repairs.", workEthic: "Hard-working and always delivers on time.", exp: 1200, rank: "Gold", totalJobs: 98 },
-  { id: "7", name: "Grace Nduta", category: "Plumber", rating: 4.9, experienceYears: 7, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/grace/200/200", neighborhood: "Kileleshwa", repeatHires: 22, badges: ["punctual-pro", "shield-of-trust"], location: { lat: -1.2821, lng: 36.7919 }, bio: "Solar heating systems and indoor plumbing specialist.", workEthic: "I leave the workspace cleaner than I found it.", exp: 2800, rank: "Platinum", totalJobs: 176 },
-  { id: "8", name: "Vincent Kariuki", category: "Carpenter", rating: 4.5, experienceYears: 3, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/vincent/200/200", neighborhood: "Kasarani", repeatHires: 4, badges: [], location: { lat: -1.2221, lng: 36.8919 }, bio: "Furniture repair and assembly.", workEthic: "Passionate about modern furniture design.", exp: 400, rank: "Silver", totalJobs: 21 },
+  { id: "1", name: "James Kamau", category: "Plumber", rating: 4.9, experienceYears: 8, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/james/200/200", neighborhood: "Kilimani", repeatHires: 12, location: { lat: -1.2921, lng: 36.8219 }, bio: "Expert plumber with 8+ years in residential and commercial repairs.", workEthic: "Punctual, clean, always explains the problem first.", totalJobs: 156 },
+  { id: "2", name: "Sarah Wanjiku", category: "Electrician", rating: 4.8, experienceYears: 5, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/sarah/200/200", neighborhood: "Ngong", repeatHires: 8, location: { lat: -1.3021, lng: 36.8319 }, bio: "Certified electrician focused on home automation and safety audits.", workEthic: "Safety first. Detailed reports, quality materials.", totalJobs: 89 },
+  { id: "3", name: "David Maina", category: "Carpenter", rating: 4.7, experienceYears: 12, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/david/200/200", neighborhood: "Roysambu", repeatHires: 15, location: { lat: -1.2121, lng: 36.8919 }, bio: "Master carpenter specialising in custom furniture and kitchen fittings.", workEthic: "Attention to detail is my signature.", totalJobs: 210 },
+  { id: "4", name: "John Omondi", category: "Painter", rating: 4.9, experienceYears: 6, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/john/200/200", neighborhood: "Lavington", repeatHires: 20, location: { lat: -1.2721, lng: 36.7819 }, bio: "Professional painter delivering flawless results every time.", workEthic: "Cover furniture, leave the place spotless.", totalJobs: 134 },
+  { id: "5", name: "Aisha Hassan", category: "Electrician", rating: 4.6, experienceYears: 4, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/aisha/200/200", neighborhood: "Westlands", repeatHires: 6, location: { lat: -1.2621, lng: 36.8019 }, bio: "Skilled in diagnosing and repairing domestic electrical faults.", workEthic: "Very responsive and precise.", totalJobs: 45 },
+  { id: "6", name: "Peter Njuguna", category: "Mason", rating: 4.8, experienceYears: 10, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/peter/200/200", neighborhood: "Langata", repeatHires: 18, location: { lat: -1.3321, lng: 36.7819 }, bio: "Extensive experience in bricklaying, concreting, and wall repairs.", workEthic: "Hard-working and always delivers on time.", totalJobs: 98 },
+  { id: "7", name: "Grace Nduta", category: "Plumber", rating: 4.9, experienceYears: 7, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/grace/200/200", neighborhood: "Kileleshwa", repeatHires: 22, location: { lat: -1.2821, lng: 36.7919 }, bio: "Solar heating systems and indoor plumbing specialist.", workEthic: "I leave the workspace cleaner than I found it.", totalJobs: 176 },
+  { id: "8", name: "Vincent Kariuki", category: "Carpenter", rating: 4.5, experienceYears: 3, status: "idle", verified: true, photoUrl: "https://picsum.photos/seed/vincent/200/200", neighborhood: "Kasarani", repeatHires: 4, location: { lat: -1.2221, lng: 36.8919 }, bio: "Furniture repair and assembly.", workEthic: "Passionate about modern furniture design.", totalJobs: 21 },
 ];
 
 const CATEGORY_PRICE: Record<string, string> = {
@@ -30,24 +30,29 @@ const CATEGORY_PRICE: Record<string, string> = {
   Carpenter: "KSh 2.5–5K", Painter: "KSh 5–15K", Mason: "KSh 3.5–8K",
 };
 
-// Ink-stamp rank badge style
-const RANK_STYLE: Record<string, { dot: string; badge: string }> = {
-  Bronze:   { dot: "bg-[#9C6A2E]", badge: "bg-[#FFF8EE] text-[#9C6A2E] border-[#F0DFB5]" },
-  Silver:   { dot: "bg-[#7A7A78]", badge: "bg-[#F5F5F5] text-[#7A7A78] border-[#DDDDDD]" },
-  Gold:     { dot: "bg-[#C8A000]", badge: "bg-[#FFFDE7] text-[#C8A000] border-[#FFE082]" },
-  Platinum: { dot: "bg-[#FFD600]", badge: "bg-[#FFFDE7] text-[#111111] border-[#FFE082]" },
-  Diamond:  { dot: "bg-[#111111]", badge: "bg-[#F5F5F5] text-[#111111] border-[#DDDDDD]" },
-};
-
 const CATEGORIES = ["All", "Plumber", "Electrician", "Carpenter", "Painter", "Mason"];
 
 const SERVICES = [
-  { label: "Plumber",     Icon: PlumberIcon },
-  { label: "Electrician", Icon: ElectricianIcon },
-  { label: "Carpenter",   Icon: CarpenterIcon },
-  { label: "Painter",     Icon: PainterIcon },
-  { label: "Mason",       Icon: MasonIcon },
+  { label: "Plumber",     Icon: Droplets },
+  { label: "Electrician", Icon: Zap },
+  { label: "Carpenter",   Icon: Hammer },
+  { label: "Painter",     Icon: Paintbrush },
+  { label: "Mason",       Icon: Layers },
 ] as const;
+
+// ── Design tokens ─────────────────────────────────────────────────────────────
+
+const GLOW = {
+  iconStrong: { filter: "drop-shadow(0 0 6px rgba(16,185,129,0.7))" },
+  iconSoft:   { filter: "drop-shadow(0 0 4px rgba(16,185,129,0.55))" },
+  ringStrong: { boxShadow: "0 0 20px rgba(16,185,129,0.45), inset 0 0 14px rgba(16,185,129,0.18)" },
+  pillStrong: { boxShadow: "0 0 14px rgba(16,185,129,0.55)" },
+  pillSoft:   { boxShadow: "0 0 10px rgba(16,185,129,0.35)" },
+} as const;
+
+const CARD_SHADOW = "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_14px_rgba(0,0,0,0.04)]";
+const PRESS = "transition-transform duration-150 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100";
+const FOCUS_RING = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -80,23 +85,31 @@ function useTime() {
 
 function MiniCard({ fundi, onBook }: { fundi: Fundi; onBook: () => void }) {
   return (
-    <div className="flex-shrink-0 w-[152px] bg-white rounded-2xl border border-[#F0E868] overflow-hidden">
+    <div className={`flex-shrink-0 w-[160px] bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden ${CARD_SHADOW} hover:border-[#10B981]/40 transition-colors`}>
       <div className="relative">
-        <img src={fundi.photoUrl} alt={fundi.name} className="w-full h-[100px] object-cover" />
+        <img src={fundi.photoUrl} alt={`${fundi.name}, ${fundi.category}`} className="w-full h-[104px] object-cover" loading="lazy" />
         {fundi.verified && (
-          <div className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#FFD600] ring-2 ring-white" />
+          <div
+            className="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-[#10B981] ring-2 ring-white"
+            style={GLOW.pillSoft}
+            aria-label="Verified fundi"
+          />
         )}
       </div>
       <div className="p-3">
-        <p className="text-[13px] font-semibold text-[#111111] truncate">{fundi.name}</p>
-        <p className="text-[11px] text-[#999999]">{fundi.category} · {fundi.neighborhood}</p>
-        <div className="flex items-center justify-between mt-2">
+        <p className="text-[13px] font-semibold text-[#0A0A0A] truncate">{fundi.name}</p>
+        <p className="text-[11px] text-[#6B7280] truncate">{fundi.category} · {fundi.neighborhood}</p>
+        <div className="flex items-center justify-between mt-2.5">
           <div className="flex items-center gap-1">
-            <Star className="w-3 h-3 fill-[#FFD600] text-[#FFD600]" strokeWidth={1.5} />
-            <span className="font-mono text-[12px] text-[#111111]">{fundi.rating}</span>
+            <Star className="w-3.5 h-3.5 fill-[#10B981] text-[#10B981]" strokeWidth={1.5} />
+            <span className="font-mono tabular-nums text-[12px] text-[#0A0A0A] font-semibold">{fundi.rating}</span>
           </div>
-          <button onClick={onBook} className="text-[11px] font-semibold text-[#111111]">
-            Book
+          <button
+            onClick={onBook}
+            aria-label={`Book ${fundi.name}`}
+            className={`text-[11px] font-bold text-[#10B981] hover:text-[#059669] px-2 py-1 -mr-1 rounded-md ${PRESS} ${FOCUS_RING}`}
+          >
+            Book →
           </button>
         </div>
       </div>
@@ -122,45 +135,19 @@ function EscrowBar() {
             <div
               className={`w-3 h-3 rounded-sm ${
                 step.state === "active"
-                  ? "bg-[#FFD600]"
+                  ? "bg-[#10B981]"
                   : step.state === "done"
-                  ? "bg-[#FFD600] opacity-40"
-                  : "bg-[#EEEEEE]"
+                  ? "bg-[#10B981] opacity-40"
+                  : "bg-[#E5E7EB]"
               }`}
             />
-            <span className="text-[9px] text-[#999999] text-center leading-tight">{step.label}</span>
+            <span className="text-[9px] text-[#9CA3AF] text-center leading-tight">{step.label}</span>
           </div>
           {i < ESCROW_STEPS.length - 1 && (
-            <div className="h-px bg-[#EEEEEE] flex-1 mt-1.5 shrink-0" />
+            <div className="h-px bg-[#E5E7EB] flex-1 mt-1.5 shrink-0" />
           )}
         </div>
       ))}
-    </div>
-  );
-}
-
-// ── XP Rank bar ───────────────────────────────────────────────────────────────
-
-function RankBar({ exp }: { exp: number }) {
-  const pct = Math.min(100, Math.round((exp / 5000) * 100));
-  const xpToNext = 7500 - exp;
-  return (
-    <div className="bg-white rounded-2xl border border-[#F0E868] p-4">
-      <div className="flex items-center justify-between mb-2">
-        <span className={`text-[9px] px-1.5 py-0.5 rounded border font-medium ${RANK_STYLE.Platinum.badge}`}>
-          Platinum
-        </span>
-        <span className="font-mono text-[#111111] text-[13px] font-semibold">{exp.toLocaleString()} XP</span>
-      </div>
-      <div className="h-1.5 bg-[#F0ECC0] rounded-full overflow-hidden">
-        <motion.div
-          initial={{ width: 0 }}
-          animate={{ width: `${pct}%` }}
-          transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
-          className="h-full rounded-full bg-[#FFD600]"
-        />
-      </div>
-      <p className="text-[11px] text-[#999999] mt-1.5">{xpToNext.toLocaleString()} XP to Diamond</p>
     </div>
   );
 }
@@ -169,19 +156,20 @@ function RankBar({ exp }: { exp: number }) {
 
 function AuthWall({ tabName, onSignIn }: { tabName: string; onSignIn: () => void }) {
   return (
-    <div className="bg-white rounded-2xl border border-[#F0E868] p-6 mx-4 mt-6 text-center">
-      <Briefcase size={32} strokeWidth={1.5} className="text-[#A8A49E] mx-auto" />
-      <p className="text-[16px] font-semibold text-[#1A1A18] mt-3">
+    <div className={`bg-white rounded-2xl border border-[#E5E7EB] p-6 mx-4 mt-6 text-center ${CARD_SHADOW}`}>
+      <Briefcase size={32} strokeWidth={1.5} className="text-[#9CA3AF] mx-auto" />
+      <p className="text-[16px] font-semibold text-[#0A0A0A] mt-3">
         {tabName === "jobs" ? "Your bookings" : "Your profile"}
       </p>
-      <p className="text-[13px] text-[#6B6860] mt-1">
+      <p className="text-[13px] text-[#4B5563] mt-1">
         {tabName === "jobs"
           ? "Sign in to manage your jobs and escrow."
           : "Sign in to view and manage your account."}
       </p>
       <button
         onClick={onSignIn}
-        className="bg-[#1A1A18] text-white rounded-xl py-3 px-6 text-[13px] font-semibold mt-4 w-full"
+        className={`bg-[#0A0A0A] text-white rounded-xl py-3.5 px-6 text-[13px] font-semibold mt-4 w-full border border-[#10B981]/40 ${PRESS} ${FOCUS_RING}`}
+        style={GLOW.pillSoft}
       >
         Sign In
       </button>
@@ -248,7 +236,7 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
     <div className="flex items-center justify-center min-h-screen bg-zinc-950 p-4 lg:p-8">
       {/* Phone Frame */}
       <div
-        className="relative w-full max-w-[390px] h-[844px] rounded-[48px] overflow-hidden bg-[#FFFCE8] flex flex-col"
+        className="relative w-full max-w-[390px] h-[844px] rounded-[48px] overflow-hidden bg-[#FFFFFF] flex flex-col"
         style={{ boxShadow: "0 0 0 8px #111, 0 0 0 9px #333, 0 40px 120px rgba(0,0,0,0.8)" }}
       >
         {/* Notch */}
@@ -258,8 +246,8 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
 
         {/* Status Bar */}
         <div className="relative z-20 flex items-center justify-between px-7 pt-2 pb-1 shrink-0">
-          <span className="text-[#1A1A18] text-xs font-semibold">{time}</span>
-          <div className="flex items-center gap-1 text-[#1A1A18]">
+          <span className="text-[#0A0A0A] text-xs font-semibold">{time}</span>
+          <div className="flex items-center gap-1 text-[#0A0A0A]">
             <Wifi className="w-3.5 h-3.5" strokeWidth={1.5} />
             <Battery className="w-4 h-4" strokeWidth={1.5} />
           </div>
@@ -285,14 +273,16 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
                 {/* Header row */}
                 <div className="flex items-center justify-between pt-3 pb-4">
                   <div>
-                    <p className="text-[13px] text-[#A8A49E]">{greeting}</p>
-                    <h1 className="text-[18px] font-semibold text-[#1A1A18] leading-tight">
+                    <p className="text-[13px] text-[#9CA3AF]">{greeting}</p>
+                    <h1 className="text-[18px] font-semibold text-[#0A0A0A] leading-tight">
                       {user ? user.name.split(" ")[0] : "Nairobi"}
                     </h1>
                   </div>
                   <button
                     onClick={() => requireAuth("login") && setTab("profile")}
-                    className="w-9 h-9 rounded-full bg-[#FFD600] text-[#111111] flex items-center justify-center text-sm font-semibold flex-shrink-0"
+                    aria-label={user ? "Open profile" : "Sign in to open profile"}
+                    className={`w-10 h-10 rounded-full bg-[#10B981] text-white flex items-center justify-center text-sm font-semibold flex-shrink-0 ${PRESS} ${FOCUS_RING}`}
+                    style={GLOW.pillStrong}
                   >
                     {user
                       ? <span className="text-[14px] font-semibold">{user.name[0].toUpperCase()}</span>
@@ -303,15 +293,17 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
                 {/* Search bar */}
                 <button
                   onClick={() => setTab("explore")}
-                  className="w-full flex items-center gap-3 h-11 px-4 rounded-xl bg-white border border-[#F0E868] mb-5 text-left"
+                  aria-label="Open search"
+                  className={`w-full flex items-center gap-3 h-12 px-4 rounded-2xl bg-white border border-[#E5E7EB] mb-5 text-left ${CARD_SHADOW} hover:border-[#10B981]/40 transition-colors ${FOCUS_RING}`}
                 >
-                  <Search size={16} strokeWidth={1.5} className="text-[#A8A49E] shrink-0" />
-                  <span className="text-[#A8A49E] text-sm flex-1">Search for a fundi or trade...</span>
+                  <Search size={16} strokeWidth={1.75} className="text-[#9CA3AF] shrink-0" />
+                  <span className="text-[#6B7280] text-sm flex-1">Search for a fundi or trade...</span>
+                  <kbd className="hidden text-[10px] font-mono tabular-nums text-[#9CA3AF] bg-[#F4F4F5] px-1.5 py-0.5 rounded">⌘K</kbd>
                 </button>
 
                 {/* Services */}
                 <div className="mb-5">
-                  <p className="text-xs tracking-[0.12em] uppercase font-medium text-[#A8A49E] mb-3">Services</p>
+                  <p className="text-xs tracking-[0.12em] uppercase font-medium text-[#9CA3AF] mb-3">Services</p>
                   <div
                     className="flex gap-4 overflow-x-auto pb-1 scrollbar-none -mx-4 px-4"
                     style={{ msOverflowStyle: "none", scrollbarWidth: "none" } as React.CSSProperties}
@@ -320,29 +312,38 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
                       <button
                         key={label}
                         onClick={() => { setFilterCat(label); setTab("explore"); }}
-                        className="flex flex-col items-center gap-1.5 flex-shrink-0"
+                        aria-label={`Browse ${label}s`}
+                        className={`flex flex-col items-center gap-2 flex-shrink-0 ${PRESS} ${FOCUS_RING} rounded-2xl`}
                       >
-                        <div className="w-[88px] h-[88px] rounded-3xl bg-[#111111] border border-[#FFD600]/40 flex items-center justify-center">
-                          <Icon size={52} className="text-[#FFD600]" />
+                        <div
+                          className="w-16 h-16 rounded-2xl bg-[#0A0A0A] border border-[#10B981]/40 flex items-center justify-center transition-shadow hover:border-[#10B981]/70"
+                          style={GLOW.ringStrong}
+                        >
+                          <Icon size={24} strokeWidth={1.75} className="text-[#34D399]" style={GLOW.iconStrong} />
                         </div>
-                        <span className="text-[11px] text-[#666666] text-center font-medium">{label}</span>
+                        <span className="text-[11px] text-[#4B5563] text-center font-medium">{label}</span>
                       </button>
                     ))}
                   </div>
                 </div>
 
                 {/* Emergency strip */}
-                <div className="bg-[#1A1A18] rounded-2xl px-4 py-3.5 flex items-center justify-between mb-5">
-                  <div className="flex items-center gap-2.5">
-                    <AlertCircle size={18} strokeWidth={1.5} className="text-[#FFD600] shrink-0" />
+                <div
+                  className="bg-[#0A0A0A] rounded-2xl px-4 py-4 flex items-center justify-between mb-5 border border-[#10B981]/20"
+                  style={{ boxShadow: "0 0 24px rgba(16,185,129,0.18)" }}
+                >
+                  <div className="flex items-center gap-3">
+                    <AlertCircle size={20} strokeWidth={1.75} className="text-[#10B981] shrink-0" style={GLOW.iconSoft} />
                     <div>
-                      <p className="text-white text-[13px] font-medium">Need urgent help?</p>
-                      <p className="text-[#A8A49E] text-[11px]">We'll match you in minutes</p>
+                      <p className="text-white text-[13px] font-semibold">Need urgent help?</p>
+                      <p className="text-[#9CA3AF] text-[11px]">We'll match you in minutes</p>
                     </div>
                   </div>
                   <button
                     onClick={() => handleBook(MOCK_FUNDIS[0])}
-                    className="bg-[#FFD600] text-[#111111] text-[11px] font-semibold px-3 py-1.5 rounded-lg flex-shrink-0"
+                    aria-label="Book emergency fundi"
+                    className={`bg-[#10B981] text-[#0A0A0A] text-[12px] font-bold px-4 h-10 rounded-xl flex-shrink-0 ${PRESS} ${FOCUS_RING}`}
+                    style={GLOW.pillStrong}
                   >
                     Book Now
                   </button>
@@ -351,12 +352,12 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
                 {/* Top Rated */}
                 <div className="mb-5">
                   <div className="flex items-center justify-between mb-3">
-                    <p className="text-xs tracking-[0.12em] uppercase font-medium text-[#A8A49E]">Top Rated</p>
+                    <p className="text-xs tracking-[0.12em] uppercase font-medium text-[#9CA3AF]">Top Rated</p>
                     <button
                       onClick={() => setTab("explore")}
-                      className="text-[11px] text-[#111111] font-semibold flex items-center gap-0.5"
+                      className={`text-[11px] text-[#10B981] hover:text-[#059669] font-semibold flex items-center gap-0.5 px-2 py-1 -mr-2 rounded ${FOCUS_RING}`}
                     >
-                      See all <ChevronRight size={12} strokeWidth={1.5} />
+                      See all <ChevronRight size={12} strokeWidth={2} />
                     </button>
                   </div>
                   <div
@@ -371,17 +372,22 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
 
                 {/* Trust pillars */}
                 <div className="mb-5">
-                  <p className="text-xs tracking-[0.12em] uppercase font-medium text-[#A8A49E] mb-3">Why Fundi</p>
+                  <p className="text-xs tracking-[0.12em] uppercase font-medium text-[#9CA3AF] mb-3">Why Fundi</p>
                   <div className="flex gap-2">
                     {[
                       { Icon: ShieldCheck, title: "Verified",  body: "Every fundi background-checked" },
                       { Icon: Lock,        title: "Escrow",    body: "Pay only when done" },
                       { Icon: Users,       title: "Community", body: "Repeat-hire rated" },
                     ].map(({ Icon, title, body }) => (
-                      <div key={title} className="flex-1 bg-white rounded-xl border border-[#F0E868] p-3">
-                        <Icon size={16} strokeWidth={1.5} className="text-[#111111]" />
-                        <p className="text-[10px] font-semibold text-[#1A1A18] mt-1">{title}</p>
-                        <p className="text-[9px] text-[#A8A49E] leading-tight mt-0.5">{body}</p>
+                      <div key={title} className={`flex-1 bg-white rounded-xl border border-[#E5E7EB] p-3 ${CARD_SHADOW}`}>
+                        <Icon
+                          size={16}
+                          strokeWidth={1.75}
+                          className="text-[#10B981]"
+                          style={{ filter: "drop-shadow(0 0 4px rgba(16,185,129,0.6))" }}
+                        />
+                        <p className="text-[10px] font-semibold text-[#0A0A0A] mt-1">{title}</p>
+                        <p className="text-[9px] text-[#9CA3AF] leading-tight mt-0.5">{body}</p>
                       </div>
                     ))}
                   </div>
@@ -390,7 +396,7 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
                 {/* Back to site */}
                 <button
                   onClick={onBackToSite}
-                  className="flex items-center gap-1.5 text-[#A8A49E] text-xs hover:text-[#6B6860] transition-colors mt-1 mb-2"
+                  className={`flex items-center gap-1.5 text-[#9CA3AF] text-xs hover:text-[#0A0A0A] transition-colors mt-1 mb-2 px-2 py-1 -ml-2 rounded ${FOCUS_RING}`}
                 >
                   <ArrowLeft size={12} strokeWidth={1.5} /> Back to Fundi website
                 </button>
@@ -408,21 +414,21 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
                 className="px-4 pb-28"
               >
                 <div className="pt-3 pb-4">
-                  <p className="text-xs tracking-[0.12em] uppercase font-medium text-[#A8A49E] mb-3">Find a Fundi</p>
+                  <p className="text-xs tracking-[0.12em] uppercase font-medium text-[#9CA3AF] mb-3">Find a Fundi</p>
 
                   {/* Search input */}
                   <div className="relative mb-3">
                     <Search
                       size={16}
                       strokeWidth={1.5}
-                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A8A49E] pointer-events-none"
+                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9CA3AF] pointer-events-none"
                     />
                     <input
                       type="search"
                       placeholder="Search by name, skill, or area..."
                       value={searchQ}
                       onChange={(e) => setSearchQ(e.target.value)}
-                      className="w-full h-11 pl-10 pr-4 bg-white border border-[#F0E868] rounded-xl text-[#111111] placeholder:text-[#999999] text-sm focus:outline-none focus:border-[#FFD600] transition-all"
+                      className="w-full h-11 pl-10 pr-4 bg-white border border-[#E5E7EB] rounded-xl text-[#0A0A0A] placeholder:text-[#9CA3AF] text-sm focus:outline-none focus:border-[#10B981] transition-all"
                     />
                   </div>
 
@@ -431,34 +437,38 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
                     className="flex gap-2 overflow-x-auto pb-1 scrollbar-none -mx-4 px-4"
                     style={{ msOverflowStyle: "none", scrollbarWidth: "none" } as React.CSSProperties}
                   >
-                    {CATEGORIES.map((label) => (
-                      <button
-                        key={label}
-                        onClick={() => setFilterCat(label)}
-                        className={`h-8 px-3 rounded-md text-[11px] font-medium shrink-0 border transition-all ${
-                          filterCat === label
-                            ? "bg-[#111111] text-white border-[#111111]"
-                            : "bg-[#FFF9D4] text-[#111111] border-[#F0E868]"
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    ))}
+                    {CATEGORIES.map((label) => {
+                      const active = filterCat === label;
+                      return (
+                        <button
+                          key={label}
+                          onClick={() => setFilterCat(label)}
+                          aria-pressed={active}
+                          className={`h-9 px-4 rounded-full text-[12px] font-semibold shrink-0 border transition-all ${PRESS} ${FOCUS_RING} ${
+                            active
+                              ? "bg-[#0A0A0A] text-white border-[#10B981]/60"
+                              : "bg-white text-[#4B5563] border-[#E5E7EB] hover:border-[#0A0A0A]/40"
+                          }`}
+                          style={active ? GLOW.pillSoft : undefined}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
-                <p className="text-[11px] text-[#A8A49E] mb-3">{filteredFundis.length} verified fundis</p>
+                <p className="text-[11px] text-[#9CA3AF] mb-3">{filteredFundis.length} verified fundis</p>
 
                 {filteredFundis.length === 0 ? (
                   <div className="text-center py-12">
-                    <AlertCircle size={32} strokeWidth={1.5} className="mx-auto mb-2 text-[#A8A49E]" />
-                    <p className="text-[#6B6860] text-sm">No fundis match your search.</p>
+                    <AlertCircle size={32} strokeWidth={1.5} className="mx-auto mb-2 text-[#9CA3AF]" />
+                    <p className="text-[#4B5563] text-sm">No fundis match your search.</p>
                   </div>
                 ) : (
-                  <div className="bg-white rounded-2xl border border-[#F0E868] px-4 divide-y divide-[#F0E868]">
+                  <div className={`bg-white rounded-2xl border border-[#E5E7EB] px-4 divide-y divide-[#E5E7EB] ${CARD_SHADOW}`}>
                     {filteredFundis.map((f) => {
                       const price = CATEGORY_PRICE[f.category] ?? "KSh 1.5–3K";
-                      const rank = RANK_STYLE[f.rank] ?? RANK_STYLE.Bronze;
                       return (
                         <div key={f.id} className="py-3.5 flex items-center gap-3">
                           {/* Photo */}
@@ -471,25 +481,29 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
                           {/* Info */}
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                              <p className="text-[14px] font-semibold text-[#1A1A18] truncate">{f.name}</p>
-                              <span className={`text-[9px] px-1.5 py-0.5 rounded border font-medium flex-shrink-0 ${rank.badge}`}>
-                                {f.rank}
-                              </span>
+                              <p className="text-[14px] font-semibold text-[#0A0A0A] truncate">{f.name}</p>
+                              {f.verified && (
+                                <span className="text-[9px] px-1.5 py-0.5 rounded border font-medium flex-shrink-0 bg-[#D1FAE5] text-[#047857] border-[#6EE7B7]">
+                                  Verified
+                                </span>
+                              )}
                             </div>
-                            <p className="text-[12px] text-[#A8A49E]">{f.category} · {f.neighborhood}</p>
+                            <p className="text-[12px] text-[#9CA3AF]">{f.category} · {f.neighborhood}</p>
                             <div className="flex items-center gap-1 mt-0.5 flex-wrap">
-                              <Star size={11} strokeWidth={1.5} className="fill-[#FFD600] text-[#FFD600]" />
-                              <span className="font-mono text-[11px] text-[#1A1A18]">{f.rating}</span>
-                              <span className="text-[#A8A49E] text-[11px]">· {f.totalJobs} jobs · {f.repeatHires}x repeat</span>
+                              <Star size={11} strokeWidth={1.5} className="fill-[#10B981] text-[#10B981]" />
+                              <span className="font-mono tabular-nums text-[11px] text-[#0A0A0A]">{f.rating}</span>
+                              <span className="text-[#9CA3AF] text-[11px]">· {f.totalJobs} jobs · {f.repeatHires}x repeat</span>
                             </div>
                           </div>
 
                           {/* Price + Book */}
                           <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
-                            <span className="font-mono text-[13px] text-[#111111] font-semibold">{price}</span>
+                            <span className="font-mono tabular-nums text-[13px] text-[#10B981] font-semibold">{price}</span>
                             <button
                               onClick={() => handleBook(f)}
-                              className="bg-[#111111] text-white text-[10px] px-2.5 py-1 rounded-lg font-medium"
+                              aria-label={`Book ${f.name}`}
+                              className={`bg-[#0A0A0A] text-white text-[11px] px-3.5 h-8 rounded-lg font-semibold border border-[#10B981]/30 ${PRESS} ${FOCUS_RING}`}
+                              style={GLOW.pillSoft}
                             >
                               Book
                             </button>
@@ -517,10 +531,13 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
                 ) : (
                   <div className="px-4 pt-3">
                     {/* Active job card */}
-                    <div className="bg-white rounded-2xl border border-[#F0E868] p-4 mb-5">
+                    <div className={`bg-white rounded-2xl border border-[#E5E7EB] p-4 mb-5 ${CARD_SHADOW}`}>
                       <div className="flex items-center justify-between mb-3">
-                        <p className="text-xs tracking-[0.12em] uppercase font-medium text-[#999999]">Active Job</p>
-                        <span className="bg-[#FFF9C4] text-[#111111] text-[10px] px-2 py-0.5 rounded-full font-medium">
+                        <p className="text-xs tracking-[0.12em] uppercase font-medium text-[#9CA3AF]">Active Job</p>
+                        <span
+                          className="bg-[#D1FAE5] text-[#047857] text-[10px] px-2.5 py-1 rounded-full font-semibold inline-flex items-center gap-1.5 border border-[#6EE7B7]/60"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] motion-safe:animate-pulse" />
                           In Progress
                         </span>
                       </div>
@@ -532,29 +549,30 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
                           className="w-10 h-10 rounded-xl object-cover flex-shrink-0"
                         />
                         <div>
-                          <p className="text-[15px] font-semibold text-[#1A1A18]">{MOCK_FUNDIS[0].name}</p>
-                          <p className="text-[12px] text-[#A8A49E]">{MOCK_FUNDIS[0].category} · Leaky pipe fix</p>
+                          <p className="text-[15px] font-semibold text-[#0A0A0A]">{MOCK_FUNDIS[0].name}</p>
+                          <p className="text-[12px] text-[#9CA3AF]">{MOCK_FUNDIS[0].category} · Leaky pipe fix</p>
                         </div>
                       </div>
 
                       <EscrowBar />
 
                       <div className="flex items-center justify-between mt-3 mb-3">
-                        <span className="font-mono text-[15px] font-semibold text-[#1A1A18]">KSh 3,500</span>
-                        <span className="text-[11px] text-[#A8A49E]">held in escrow</span>
+                        <span className="font-mono tabular-nums text-[15px] font-semibold text-[#0A0A0A]">KSh 3,500</span>
+                        <span className="text-[11px] text-[#9CA3AF]">held in escrow</span>
                       </div>
 
                       <button
                         disabled
-                        className="w-full border border-[#FFD600] text-[#111111] rounded-xl py-2.5 text-[13px] font-medium opacity-40 cursor-not-allowed"
+                        aria-disabled="true"
+                        className="w-full border border-[#E5E7EB] bg-[#F9FAFB] text-[#9CA3AF] rounded-xl py-3 text-[13px] font-semibold cursor-not-allowed"
                       >
-                        Release Payment
+                        Release Payment · Awaiting Completion
                       </button>
                     </div>
 
                     {/* History */}
-                    <p className="text-xs tracking-[0.12em] uppercase font-medium text-[#A8A49E] mb-3">History</p>
-                    <div className="bg-white rounded-2xl border border-[#F0E868] px-4 divide-y divide-[#F0E868]">
+                    <p className="text-xs tracking-[0.12em] uppercase font-medium text-[#9CA3AF] mb-3">History</p>
+                    <div className={`bg-white rounded-2xl border border-[#E5E7EB] px-4 divide-y divide-[#E5E7EB] ${CARD_SHADOW}`}>
                       {[
                         { fundi: MOCK_FUNDIS[1], job: "Wiring Check",   amount: "KSh 4,200", date: "12 Mar 2026" },
                         { fundi: MOCK_FUNDIS[2], job: "Cabinet Install", amount: "KSh 7,500", date: "28 Feb 2026" },
@@ -566,17 +584,17 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
                             className="w-10 h-10 rounded-xl object-cover flex-shrink-0"
                           />
                           <div className="flex-1 min-w-0">
-                            <p className="text-[13px] font-semibold text-[#1A1A18] truncate">
+                            <p className="text-[13px] font-semibold text-[#0A0A0A] truncate">
                               {fundi.name} — {job}
                             </p>
                             <div className="flex items-center gap-2 mt-0.5">
-                              <span className="text-[11px] text-[#A8A49E]">{date}</span>
-                              <span className="bg-[#FFF9C4] text-[#111111] text-[9px] px-1.5 py-0.5 rounded-full font-medium">
+                              <span className="text-[11px] text-[#9CA3AF]">{date}</span>
+                              <span className="bg-[#D1FAE5] text-[#10B981] text-[9px] px-1.5 py-0.5 rounded-full font-medium">
                                 Completed
                               </span>
                             </div>
                           </div>
-                          <span className="font-mono text-[13px] text-[#1A1A18] font-semibold flex-shrink-0">
+                          <span className="font-mono tabular-nums text-[13px] text-[#0A0A0A] font-semibold flex-shrink-0">
                             {amount}
                           </span>
                         </div>
@@ -602,39 +620,49 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
                 ) : (
                   <div className="px-4 pt-3 flex flex-col gap-4">
                     {/* Dark user card */}
-                    <div className="bg-[#1A1A18] rounded-2xl p-4 relative">
-                      <button className="absolute top-4 right-4 text-[#A8A49E]" aria-label="Edit profile">
-                        <Pencil size={14} strokeWidth={1.5} />
+                    <div
+                      className="bg-[#0A0A0A] rounded-2xl p-5 relative border border-[#10B981]/15"
+                      style={{ boxShadow: "0 0 30px rgba(16,185,129,0.12)" }}
+                    >
+                      <button
+                        className={`absolute top-4 right-4 text-[#9CA3AF] hover:text-white p-2 -m-2 rounded-lg ${PRESS} ${FOCUS_RING}`}
+                        aria-label="Edit profile"
+                      >
+                        <Pencil size={14} strokeWidth={1.75} />
                       </button>
                       <div className="flex items-center gap-3">
-                        <div className="w-14 h-14 rounded-2xl bg-[#FFD600] text-[#111111] text-[20px] font-semibold flex items-center justify-center flex-shrink-0">
+                        <div
+                          className="w-14 h-14 rounded-2xl bg-[#10B981] text-white text-[20px] font-semibold flex items-center justify-center flex-shrink-0"
+                          style={{ boxShadow: "0 0 22px rgba(16,185,129,0.55)" }}
+                        >
                           {user.name[0].toUpperCase()}
                         </div>
                         <div className="min-w-0">
                           <p className="text-[17px] font-semibold text-white leading-tight">{user.name}</p>
-                          <p className="text-[12px] text-[#A8A49E] truncate">{user.location} · {user.phone}</p>
+                          <p className="text-[12px] text-[#9CA3AF] truncate">{user.location} · {user.phone}</p>
                         </div>
                       </div>
                     </div>
 
-                    {/* XP / Rank bar */}
-                    <RankBar exp={2450} />
-
                     {/* Settings list */}
                     <div>
-                      <p className="text-xs tracking-[0.12em] uppercase font-medium text-[#A8A49E] mb-2">Account</p>
-                      <div className="bg-white rounded-2xl border border-[#F0E868] divide-y divide-[#F0E868]">
+                      <p className="text-xs tracking-[0.12em] uppercase font-medium text-[#9CA3AF] mb-2">Account</p>
+                      <div className={`bg-white rounded-2xl border border-[#E5E7EB] divide-y divide-[#E5E7EB] overflow-hidden ${CARD_SHADOW}`}>
                         {[
                           { Icon: Bell,       label: "Notifications"    },
                           { Icon: CreditCard, label: "Payment Methods"  },
                           { Icon: HelpCircle, label: "Help & Support"   },
                           { Icon: Info,       label: "About Fundi"      },
                         ].map(({ Icon, label }) => (
-                          <div key={label} className="flex items-center gap-3 py-3.5 px-4">
-                            <Icon size={16} strokeWidth={1.5} className="text-[#6B6860] flex-shrink-0" />
-                            <span className="flex-1 text-[13px] text-[#1A1A18]">{label}</span>
-                            <ChevronRight size={14} strokeWidth={1.5} className="text-[#A8A49E] flex-shrink-0" />
-                          </div>
+                          <button
+                            key={label}
+                            type="button"
+                            className={`flex items-center gap-3 py-4 px-4 w-full text-left hover:bg-[#F9FAFB] transition-colors ${FOCUS_RING}`}
+                          >
+                            <Icon size={18} strokeWidth={1.75} className="text-[#4B5563] flex-shrink-0" />
+                            <span className="flex-1 text-[13px] text-[#0A0A0A] font-medium">{label}</span>
+                            <ChevronRight size={16} strokeWidth={1.75} className="text-[#9CA3AF] flex-shrink-0" />
+                          </button>
                         ))}
                       </div>
                     </div>
@@ -642,9 +670,9 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
                     {/* Logout */}
                     <button
                       onClick={() => { onUserChange(null); setTab("home"); }}
-                      className="border border-[#F0E868] text-[#666666] rounded-xl py-3 text-[13px] w-full text-center flex items-center justify-center gap-2"
+                      className={`border border-[#E5E7EB] text-[#4B5563] hover:text-[#0A0A0A] hover:border-[#0A0A0A]/30 rounded-xl py-3.5 text-[13px] font-semibold w-full text-center flex items-center justify-center gap-2 transition-colors ${PRESS} ${FOCUS_RING}`}
                     >
-                      <LogOut size={14} strokeWidth={1.5} /> Sign Out
+                      <LogOut size={14} strokeWidth={1.75} /> Sign Out
                     </button>
                   </div>
                 )}
@@ -655,7 +683,10 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
         </div>
 
         {/* ── Bottom Tab Bar ── */}
-        <div className="absolute bottom-0 left-0 right-0 z-20 bg-white border-t border-[#FFD600]">
+        <div
+          className="absolute bottom-0 left-0 right-0 z-20 bg-white/95 backdrop-blur-md border-t border-[#E5E7EB]"
+          style={{ boxShadow: "0 -4px 24px rgba(0,0,0,0.05)" }}
+        >
           <div className="flex items-stretch">
             {[
               { id: "home"    as AppTab, Icon: Home,     label: "Home",    handler: () => setTab("home") },
@@ -668,19 +699,27 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
                 <button
                   key={id}
                   onClick={handler}
-                  className="flex flex-col items-center flex-1 pt-2 pb-4 relative"
+                  aria-label={label}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex flex-col items-center flex-1 pt-2.5 pb-4 relative min-h-[56px] ${PRESS} ${FOCUS_RING}`}
                 >
                   {active && (
-                    <div className="absolute top-0 left-0 right-0 h-0.5 bg-[#FFD600]" />
+                    <motion.div
+                      layoutId="tab-indicator"
+                      className="absolute top-0 left-1/2 -translate-x-1/2 w-10 h-0.5 bg-[#10B981] rounded-b-full"
+                      style={GLOW.pillStrong}
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
                   )}
                   <Icon
-                    size={20}
-                    strokeWidth={1.5}
-                    className={active ? "text-[#1A1A18]" : "text-[#A8A49E]"}
+                    size={22}
+                    strokeWidth={active ? 2 : 1.75}
+                    className={active ? "text-[#10B981]" : "text-[#9CA3AF]"}
+                    style={active ? GLOW.iconStrong : undefined}
                   />
                   <span
-                    className={`text-[10px] tracking-wide uppercase mt-1 font-medium ${
-                      active ? "text-[#1A1A18]" : "text-[#A8A49E]"
+                    className={`text-[10px] tracking-wide uppercase mt-1 font-semibold ${
+                      active ? "text-[#0A0A0A]" : "text-[#9CA3AF]"
                     }`}
                   >
                     {label}
@@ -689,7 +728,7 @@ export default function FundiApp({ onBackToSite, user, onUserChange }: FundiAppP
               );
             })}
           </div>
-          <div className="w-32 h-1 bg-[#1A1A18]/10 rounded-full mx-auto mb-2" />
+          <div className="w-32 h-1 bg-[#0A0A0A]/10 rounded-full mx-auto mb-2" />
         </div>
       </div>
 
