@@ -1,0 +1,92 @@
+# Builds the Fundi Android app on every push to main and publishes the APK
+# to the "android-latest" GitHub release. The website's "Download for Android"
+# button links to:
+#   https://github.com/michaelgikandi7521-source/fundi-app/releases/latest/download/fundi.apk
+#
+# Signing: add these repository secrets (Settings → Secrets and variables → Actions):
+#   ANDROID_KEYSTORE_BASE64   base64 of the release keystore (.p12)
+#   ANDROID_KEYSTORE_PASSWORD keystore password
+# Without them the workflow builds a debug-signed APK, which installs fine for
+# testing but can't be updated in place by a later release-signed build.
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      FUNDI_VERSION_CODE: ${{ github.run_number }}
+      FUNDI_VERSION_NAME: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Build web app
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+
+      - name: Decode release keystore
+        id: keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/fundi-release.p12"
+            echo "path=$RUNNER_TEMP/fundi-release.p12" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build APK
+        working-directory: android
+        env:
+          FUNDI_KEYSTORE_PATH: ${{ steps.keystore.outputs.path }}
+          FUNDI_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          if [ -n "$FUNDI_KEYSTORE_PATH" ]; then
+            ./gradlew assembleRelease --no-daemon
+            cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/fundi.apk"
+          else
+            unset FUNDI_KEYSTORE_PATH
+            ./gradlew assembleDebug --no-daemon
+            cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/fundi.apk"
+          fi
+
+      - name: Keep build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fundi-apk-${{ github.run_number }}
+          path: ${{ runner.temp }}/fundi.apk
+
+      - name: Publish to "android-latest" release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: Fundi for Android (latest)
+          body: |
+            Latest Fundi Android app, built from ${{ github.sha }} (build ${{ github.run_number }}).
+            Download `fundi.apk` on your phone and open it to install.
+          files: ${{ runner.temp }}/fundi.apk
+          make_latest: true
