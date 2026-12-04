@@ -32,15 +32,18 @@ interface BookingSheetProps {
   /** Pre-select "ASAP" (the home screen's urgent-help button). */
   urgent?: boolean;
   user?: { name: string; phone: string; location: string } | null;
+  /** Pre-fill from the job matcher. */
+  initialJob?: string;
+  initialTrade?: string;
   onClose: () => void;
 }
 
-export default function BookingSheet({ fundi, urgent, user, onClose }: BookingSheetProps) {
+export default function BookingSheet({ fundi, urgent, user, initialJob, initialTrade, onClose }: BookingSheetProps) {
   const [step, setStep] = useState<"form" | "sent">("form");
-  const [trade, setTrade] = useState<string>(fundi?.category ?? "");
+  const [trade, setTrade] = useState<string>(fundi?.category ?? initialTrade ?? "");
   const [area, setArea] = useState(user?.location && AREAS.includes(user.location) ? user.location : "");
   const [when, setWhen] = useState<string>(urgent ? "asap" : "");
-  const [job, setJob] = useState("");
+  const [job, setJob] = useState(initialJob ?? "");
   const [name, setName] = useState(user?.name && user.name !== "Guest" ? user.name : "");
   const [phone, setPhone] = useState(user?.phone ?? "");
   const [tried, setTried] = useState(false);

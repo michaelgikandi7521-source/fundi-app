@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Home, Search, Briefcase, User,
   Star, ShieldCheck, Lock, Users,
-  AlertCircle, MessageCircle, FileText, HardHat,
+  AlertCircle, MessageCircle, FileText, HardHat, Sparkles,
   ChevronRight, LogOut, Globe, Clock,
   Droplets, Zap, Hammer, Paintbrush, Layers,
 } from "lucide-react";
@@ -18,27 +18,9 @@ import BookingSheet from "./components/BookingSheet";
 import FundiAvatar from "./components/FundiAvatar";
 import { openUrl, openWhatsApp, saveRow } from "./lib/contact";
 import { WEBSITE_URL } from "./config";
-
-// ── Sample data ───────────────────────────────────────────────────────────────
-// To send a Fundi's bookings straight to their own WhatsApp, add their number
-// in international format, e.g. `whatsapp: "254712345678"`. Only add numbers
-// the Fundi has agreed to share. Fundis without one are booked via the Fundi team.
-
-const MOCK_FUNDIS: Fundi[] = [
-  { id: "1", name: "James Kamau", category: "Plumber", rating: 4.9, experienceYears: 8, status: "idle", verified: true, photoUrl: "", neighborhood: "Kilimani", repeatHires: 12, location: { lat: -1.2921, lng: 36.8219 }, bio: "Expert plumber with 8+ years in residential and commercial repairs.", workEthic: "Punctual, clean, always explains the problem first.", totalJobs: 156 },
-  { id: "2", name: "Sarah Wanjiku", category: "Electrician", rating: 4.8, experienceYears: 5, status: "idle", verified: true, photoUrl: "", neighborhood: "Ngong", repeatHires: 8, location: { lat: -1.3021, lng: 36.8319 }, bio: "Certified electrician focused on home automation and safety audits.", workEthic: "Safety first. Detailed reports, quality materials.", totalJobs: 89 },
-  { id: "3", name: "David Maina", category: "Carpenter", rating: 4.7, experienceYears: 12, status: "idle", verified: true, photoUrl: "", neighborhood: "Roysambu", repeatHires: 15, location: { lat: -1.2121, lng: 36.8919 }, bio: "Master carpenter specialising in custom furniture and kitchen fittings.", workEthic: "Attention to detail is my signature.", totalJobs: 210 },
-  { id: "4", name: "John Omondi", category: "Painter", rating: 4.9, experienceYears: 6, status: "idle", verified: true, photoUrl: "", neighborhood: "Lavington", repeatHires: 20, location: { lat: -1.2721, lng: 36.7819 }, bio: "Professional painter delivering flawless results every time.", workEthic: "Cover furniture, leave the place spotless.", totalJobs: 134 },
-  { id: "5", name: "Aisha Hassan", category: "Electrician", rating: 4.6, experienceYears: 4, status: "idle", verified: true, photoUrl: "", neighborhood: "Westlands", repeatHires: 6, location: { lat: -1.2621, lng: 36.8019 }, bio: "Skilled in diagnosing and repairing domestic electrical faults.", workEthic: "Very responsive and precise.", totalJobs: 45 },
-  { id: "6", name: "Peter Njuguna", category: "Mason", rating: 4.8, experienceYears: 10, status: "idle", verified: true, photoUrl: "", neighborhood: "Langata", repeatHires: 18, location: { lat: -1.3321, lng: 36.7819 }, bio: "Extensive experience in bricklaying, concreting, and wall repairs.", workEthic: "Hard-working and always delivers on time.", totalJobs: 98 },
-  { id: "7", name: "Grace Nduta", category: "Plumber", rating: 4.9, experienceYears: 7, status: "idle", verified: true, photoUrl: "", neighborhood: "Kileleshwa", repeatHires: 22, location: { lat: -1.2821, lng: 36.7919 }, bio: "Solar heating systems and indoor plumbing specialist.", workEthic: "I leave the workspace cleaner than I found it.", totalJobs: 176 },
-  { id: "8", name: "Vincent Kariuki", category: "Carpenter", rating: 4.5, experienceYears: 3, status: "idle", verified: true, photoUrl: "", neighborhood: "Kasarani", repeatHires: 4, location: { lat: -1.2221, lng: 36.8919 }, bio: "Furniture repair and assembly.", workEthic: "Passionate about modern furniture design.", totalJobs: 21 },
-];
-
-const CATEGORY_PRICE: Record<string, string> = {
-  Plumber: "KSh 2–4K", Electrician: "KSh 3–6K",
-  Carpenter: "KSh 2.5–5K", Painter: "KSh 5–15K", Mason: "KSh 3.5–8K",
-};
+import { FUNDIS as MOCK_FUNDIS, PRICE_SHORT } from "./data/fundis";
+import FundiProfileScreen from "./screens/FundiProfileScreen";
+import MatchScreen from "./screens/MatchScreen";
 
 const CATEGORIES = ["All", "Plumber", "Electrician", "Carpenter", "Painter", "Mason"];
 
@@ -67,7 +49,7 @@ const NO_SCROLLBAR = { msOverflowStyle: "none", scrollbarWidth: "none" } as CSSP
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
-type AppTab = "home" | "explore" | "jobs" | "profile";
+type AppTab = "home" | "explore" | "match" | "jobs" | "profile";
 export interface AppUser {
   name: string;
   email: string;
@@ -108,11 +90,13 @@ const openExternal = openUrl;
 
 // ── Mini card (top-rated horizontal scroll) ───────────────────────────────────
 
-function MiniCard({ fundi, onBook }: { fundi: Fundi; onBook: () => void }) {
+function MiniCard({ fundi, onBook, onOpen }: { fundi: Fundi; onBook: () => void; onOpen: () => void }) {
   return (
     <div className={`flex-shrink-0 w-[160px] bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden ${CARD_SHADOW} hover:border-[#10B981]/40 transition-colors`}>
       <div className="relative">
-        <FundiAvatar name={fundi.name} category={fundi.category} className="w-full h-[104px] text-2xl" />
+        <button onClick={onOpen} tabIndex={-1} aria-hidden className="block w-full">
+          <FundiAvatar name={fundi.name} category={fundi.category} className="w-full h-[104px] text-2xl" />
+        </button>
         {fundi.verified && (
           <div
             className="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-[#10B981] ring-2 ring-white"
@@ -122,8 +106,10 @@ function MiniCard({ fundi, onBook }: { fundi: Fundi; onBook: () => void }) {
         )}
       </div>
       <div className="p-3">
-        <p className="text-[13px] font-semibold text-[#0A0A0A] truncate">{fundi.name}</p>
-        <p className="text-[11px] text-[#6B7280] truncate">{fundi.category} · {fundi.neighborhood}</p>
+        <button onClick={onOpen} aria-label={`View ${fundi.name}'s profile`} className={`block w-full text-left rounded ${FOCUS_RING}`}>
+          <p className="text-[13px] font-semibold text-[#0A0A0A] truncate underline-offset-2 hover:underline">{fundi.name}</p>
+          <p className="text-[11px] text-[#6B7280] truncate">{fundi.category} · {fundi.neighborhood}</p>
+        </button>
         <div className="flex items-center justify-between mt-2.5">
           <div className="flex items-center gap-1">
             <Star className="w-3.5 h-3.5 fill-[#10B981] text-[#10B981]" strokeWidth={1.5} />
@@ -193,7 +179,17 @@ export default function FundiApp({ user, onUserChange }: FundiAppProps) {
   const [signInIntent, setSignInIntent] = useState<SignInIntent>("login");
 
   // Booking sheet — no sign-in needed; requests go to WhatsApp
-  const [booking, setBooking] = useState<{ fundi: Fundi | null; urgent: boolean } | null>(null);
+  const [booking, setBooking] = useState<{
+    fundi: Fundi | null;
+    urgent: boolean;
+    job?: string;
+    trade?: string;
+  } | null>(null);
+
+  // Fundi profile screen (slides over the current tab)
+  const [profileFundi, setProfileFundi] = useState<Fundi | null>(null);
+  // Job typed on the Match screen, kept so "Book" on the profile pre-fills it.
+  const [profileJob, setProfileJob] = useState<string | undefined>();
 
   const openSignIn = (intent: SignInIntent) => {
     setSignInIntent(intent);
@@ -224,6 +220,10 @@ export default function FundiApp({ user, onUserChange }: FundiAppProps) {
   };
 
   const handleBook = (fundi: Fundi | null, urgent = false) => setBooking({ fundi, urgent });
+  const openProfile = (fundi: Fundi, job?: string) => {
+    setProfileFundi(fundi);
+    setProfileJob(job);
+  };
 
   const filteredFundis = MOCK_FUNDIS.filter((f) => {
     const matchQ =
@@ -295,6 +295,21 @@ export default function FundiApp({ user, onUserChange }: FundiAppProps) {
                   <span className="text-[#6B7280] text-sm flex-1">Search for a fundi or trade...</span>
                 </button>
 
+                {/* Job matcher entry */}
+                <button
+                  onClick={() => setTab("match")}
+                  className={`w-full flex items-center gap-3 rounded-2xl p-4 mb-5 text-left bg-[#ECFDF5] border border-[#A7F3D0] ${PRESS} ${FOCUS_RING}`}
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#10B981] flex items-center justify-center shrink-0" style={GLOW.pillSoft}>
+                    <Sparkles size={18} className="text-white" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[14px] font-semibold text-[#065F46]">Not sure who you need?</p>
+                    <p className="text-[12px] text-[#047857]">Describe the job and we'll find the right Fundi</p>
+                  </div>
+                  <ChevronRight size={16} className="text-[#047857] shrink-0" />
+                </button>
+
                 {/* Services */}
                 <div className="mb-5">
                   <p className="text-xs tracking-[0.12em] uppercase font-medium text-[#6B7280] mb-3">Services</p>
@@ -353,7 +368,7 @@ export default function FundiApp({ user, onUserChange }: FundiAppProps) {
                   </div>
                   <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-none -mx-4 px-4" style={NO_SCROLLBAR}>
                     {topFundis.map((f) => (
-                      <MiniCard key={f.id} fundi={f} onBook={() => handleBook(f)} />
+                      <MiniCard key={f.id} fundi={f} onBook={() => handleBook(f)} onOpen={() => openProfile(f)} />
                     ))}
                   </div>
                 </div>
@@ -457,12 +472,17 @@ export default function FundiApp({ user, onUserChange }: FundiAppProps) {
                 ) : (
                   <div className={`bg-white rounded-2xl border border-[#E5E7EB] px-4 divide-y divide-[#E5E7EB] ${CARD_SHADOW}`}>
                     {filteredFundis.map((f) => {
-                      const price = CATEGORY_PRICE[f.category] ?? "KSh 1.5–3K";
+                      const price = PRICE_SHORT[f.category];
                       return (
                         <div key={f.id} className="py-3.5 flex items-center gap-3">
+                          {/* Avatar + info open the Fundi's profile */}
+                          <button
+                            onClick={() => openProfile(f)}
+                            aria-label={`View ${f.name}'s profile`}
+                            className={`flex items-center gap-3 flex-1 min-w-0 text-left rounded-xl ${FOCUS_RING}`}
+                          >
                           <FundiAvatar name={f.name} category={f.category} className="w-12 h-12 rounded-xl text-sm" />
 
-                          {/* Info */}
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
                               <p className="text-[14px] font-semibold text-[#0A0A0A] truncate">{f.name}</p>
@@ -479,6 +499,7 @@ export default function FundiApp({ user, onUserChange }: FundiAppProps) {
                               <span className="text-[#6B7280] text-[11px]">· {f.totalJobs} jobs · {f.repeatHires}x repeat</span>
                             </div>
                           </div>
+                          </button>
 
                           {/* Price + Book */}
                           <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
@@ -498,6 +519,15 @@ export default function FundiApp({ user, onUserChange }: FundiAppProps) {
                   </div>
                 )}
               </motion.div>
+            )}
+
+            {/* ════ MATCH TAB ════ */}
+            {tab === "match" && (
+              <MatchScreen
+                defaultArea={user?.location}
+                onOpenFundi={openProfile}
+                onBook={(fundi, job, trade) => setBooking({ fundi, urgent: false, job, trade })}
+              />
             )}
 
             {/* ════ JOBS TAB ════ */}
@@ -630,6 +660,7 @@ export default function FundiApp({ user, onUserChange }: FundiAppProps) {
             {[
               { id: "home"    as AppTab, Icon: Home,      label: "Home" },
               { id: "explore" as AppTab, Icon: Search,    label: "Explore" },
+              { id: "match"   as AppTab, Icon: Sparkles,  label: "Match" },
               { id: "jobs"    as AppTab, Icon: Briefcase, label: "Jobs" },
               { id: "profile" as AppTab, Icon: User,      label: "Profile" },
             ].map(({ id, Icon, label }) => {
@@ -668,6 +699,18 @@ export default function FundiApp({ user, onUserChange }: FundiAppProps) {
             })}
           </div>
         </nav>
+
+        {/* Fundi profile — slides over the tabs */}
+        <AnimatePresence>
+          {profileFundi && (
+            <FundiProfileScreen
+              key={profileFundi.id}
+              fundi={profileFundi}
+              onBack={() => setProfileFundi(null)}
+              onBook={(f) => setBooking({ fundi: f, urgent: false, job: profileJob })}
+            />
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Booking sheet */}
@@ -677,6 +720,8 @@ export default function FundiApp({ user, onUserChange }: FundiAppProps) {
             key="booking"
             fundi={booking.fundi}
             urgent={booking.urgent}
+            initialJob={booking.job}
+            initialTrade={booking.trade}
             user={user}
             onClose={() => setBooking(null)}
           />
