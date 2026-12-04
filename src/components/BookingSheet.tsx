@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { X, MessageCircle, MapPin, Lock, ChevronLeft } from "lucide-react";
 import type { Fundi } from "../types";
-import { openUrl, openWhatsApp, saveRow, whatsappUrl } from "../lib/contact";
-import { WEBSITE_URL } from "../config";
+import { isValidWhatsAppNumber, openUrl, openWhatsApp, saveRow, whatsappUrl } from "../lib/contact";
+import { WEBSITE_URL, WHATSAPP_NUMBER } from "../config";
 
-// Bottom sheet that turns a booking into a pre-filled WhatsApp message to the
+// Bottom sheet that turns a booking into a pre-filled WhatsApp message — to the
+// chosen Fundi when we have their number, otherwise to the
 // Fundi team (and logs it to Supabase). There's no in-app payment yet.
 
 const TRADES = ["Plumber", "Electrician", "Carpenter", "Painter", "Mason"] as const;
@@ -63,30 +64,50 @@ export default function BookingSheet({ fundi, urgent, user, onClose }: BookingSh
   const err = (k: keyof typeof errors) =>
     tried && errors[k] ? <p className="text-[12px] text-red-600 mt-1.5">{errors[k]}</p> : null;
 
+  // Bookings for a specific Fundi go straight to that Fundi's WhatsApp. If no
+  // Fundi was chosen, or we don't have their number yet, the Fundi team gets it
+  // and assigns someone.
+  const directToFundi = Boolean(fundi && isValidWhatsAppNumber(fundi.whatsapp));
+  const recipient = directToFundi ? fundi!.whatsapp! : WHATSAPP_NUMBER;
+  const recipientName = directToFundi ? fundi!.name.split(" ")[0] : "the Fundi team";
+
   const send = () => {
     setTried(true);
     if (!valid) return;
     const whenLabel = WHEN.find((w) => w.value === when);
-    const text = [
-      "Hi Fundi 👋 I'd like to book a fundi (sent from the Fundi app).",
-      "",
+    const details = [
       `• Service: ${trade}`,
-      `• Fundi: ${fundi ? fundi.name : "Any available — please recommend one"}`,
       `• Area: ${area}`,
       `• When: ${whenLabel ? `${whenLabel.label} (${whenLabel.desc})` : when}`,
       `• Job: ${job.trim()}`,
       "",
       `Name: ${name.trim()}`,
       `Phone: +254 ${formatPhone(phone)}`,
-    ].join("\n");
-    // Open WhatsApp inside the tap so pop-up blockers allow it; log the request too.
-    openWhatsApp(text);
+    ];
+    const text = directToFundi
+      ? [`Hi ${recipientName} 👋 I found you on the Fundi app and would like to book you.`, "", ...details].join("\n")
+      : [
+          "Hi Fundi 👋 I'd like to book a fundi (sent from the Fundi app).",
+          "",
+          `• Fundi: ${fundi ? fundi.name : "Any available — please recommend one"}`,
+          ...details,
+        ].join("\n");
+    // Open WhatsApp inside the tap so pop-up blockers allow it; log the request
+    // too, so the Fundi team sees every booking even when it goes to a Fundi.
+    openWhatsApp(text, recipient);
     void saveRow("requests", {
       kind: "booking",
       name: name.trim(),
       phone,
       location: area,
-      details: { category: trade, fundi: fundi?.name ?? null, urgency: when, description: job.trim(), source: "app" },
+      details: {
+        category: trade,
+        fundi: fundi?.name ?? null,
+        sent_to: directToFundi ? "fundi" : "company",
+        urgency: when,
+        description: job.trim(),
+        source: "app",
+      },
     });
     setMessage(text);
     setStep("sent");
@@ -215,8 +236,10 @@ export default function BookingSheet({ fundi, urgent, user, onClose }: BookingSh
                 <Lock size={14} className="text-[#10B981]" /> How payment works
               </p>
               <p className="text-[12px] text-[#4B5563] leading-relaxed">
-                We confirm your Fundi and the price on WhatsApp first. You pay Fundi via M-Pesa, we hold it, and the
-                Fundi is paid only after you confirm the job is done. Nothing is charged by sending this request.{" "}
+                {directToFundi
+                  ? `Your request goes straight to ${recipientName} on WhatsApp to agree the price and time. Pay through Fundi's M-Pesa, not in cash, so your money is held until you confirm the job is done.`
+                  : "We confirm your Fundi and the price on WhatsApp first. You pay Fundi via M-Pesa, we hold it, and the Fundi is paid only after you confirm the job is done."}{" "}
+                Nothing is charged by sending this request.{" "}
                 <a href={`${WEBSITE_URL}/payments-and-safety`} onClick={(e) => { e.preventDefault(); openUrl(`${WEBSITE_URL}/payments-and-safety`); }} className="text-[#047857] font-semibold underline">
                   Learn more
                 </a>
@@ -227,7 +250,7 @@ export default function BookingSheet({ fundi, urgent, user, onClose }: BookingSh
               onClick={send}
               className="w-full h-12 rounded-xl bg-[#25D366] text-black font-bold text-[14px] flex items-center justify-center gap-2 active:scale-[0.98] transition-transform"
             >
-              <MessageCircle size={18} /> Send request on WhatsApp
+              <MessageCircle size={18} /> {directToFundi ? `Message ${recipientName} on WhatsApp` : "Send request on WhatsApp"}
             </button>
           </div>
         ) : (
@@ -237,11 +260,13 @@ export default function BookingSheet({ fundi, urgent, user, onClose }: BookingSh
             </div>
             <h3 className="text-[18px] font-semibold text-[#0A0A0A]">Tap send in WhatsApp</h3>
             <p className="text-[14px] text-[#4B5563] leading-relaxed max-w-xs mx-auto">
-              Your request is written out in WhatsApp. Send it and we'll reply there to confirm your Fundi and the price.
+              {directToFundi
+                ? `Your request is written out in a chat with ${recipientName}. Send it and they'll reply to agree the price and time.`
+                : "Your request is written out in WhatsApp. Send it and we'll reply there to confirm your Fundi and the price."}
             </p>
             <a
-              href={whatsappUrl(message)}
-              onClick={(e) => { e.preventDefault(); openUrl(whatsappUrl(message)); }}
+              href={whatsappUrl(message, recipient)}
+              onClick={(e) => { e.preventDefault(); openUrl(whatsappUrl(message, recipient)); }}
               className="inline-flex items-center justify-center h-11 px-5 rounded-full border border-[#25D366] text-[#128C4A] text-[13px] font-semibold"
             >
               WhatsApp didn't open? Tap here

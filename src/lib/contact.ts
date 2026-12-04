@@ -1,8 +1,13 @@
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL, WHATSAPP_NUMBER } from "../config";
 
-/** wa.me deep link that opens a chat with the business, message pre-filled. */
-export function whatsappUrl(message: string): string {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+/** Valid WhatsApp number for wa.me: digits only, international format (Kenya: 254 + 9 digits). */
+export function isValidWhatsAppNumber(n: string | undefined): n is string {
+  return Boolean(n && /^254[17]\d{8}$/.test(n));
+}
+
+/** wa.me deep link with the message pre-filled; goes to the business unless `to` is given. */
+export function whatsappUrl(message: string, to: string = WHATSAPP_NUMBER): string {
+  return `https://wa.me/${to}?text=${encodeURIComponent(message)}`;
 }
 
 /** True inside the Android app (Capacitor), false in a normal browser. */
@@ -21,8 +26,8 @@ export function openUrl(url: string) {
   else window.open(url, "_blank", "noopener,noreferrer");
 }
 
-export function openWhatsApp(message: string) {
-  openUrl(whatsappUrl(message));
+export function openWhatsApp(message: string, to?: string) {
+  openUrl(whatsappUrl(message, to));
 }
 
 /**

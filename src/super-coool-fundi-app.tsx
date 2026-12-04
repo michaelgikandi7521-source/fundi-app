@@ -20,6 +20,9 @@ import { openUrl, openWhatsApp, saveRow } from "./lib/contact";
 import { WEBSITE_URL } from "./config";
 
 // ── Sample data ───────────────────────────────────────────────────────────────
+// To send a Fundi's bookings straight to their own WhatsApp, add their number
+// in international format, e.g. `whatsapp: "254712345678"`. Only add numbers
+// the Fundi has agreed to share. Fundis without one are booked via the Fundi team.
 
 const MOCK_FUNDIS: Fundi[] = [
   { id: "1", name: "James Kamau", category: "Plumber", rating: 4.9, experienceYears: 8, status: "idle", verified: true, photoUrl: "", neighborhood: "Kilimani", repeatHires: 12, location: { lat: -1.2921, lng: 36.8219 }, bio: "Expert plumber with 8+ years in residential and commercial repairs.", workEthic: "Punctual, clean, always explains the problem first.", totalJobs: 156 },

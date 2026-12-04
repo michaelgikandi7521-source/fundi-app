@@ -18,6 +18,12 @@ export interface Fundi {
   bio: string;
   workEthic: string;
   totalJobs: number;
+  /**
+   * The Fundi's own WhatsApp number in international format without "+",
+   * e.g. "254712345678". Bookings go straight to this number; without it they
+   * go to the Fundi team. Only add numbers the Fundi has agreed to share.
+   */
+  whatsapp?: string;
 }
 
 export interface Job {
